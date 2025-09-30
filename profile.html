@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - FOUR EVER GREEN</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif; margin: 0; padding: 0;
+      background: #f4f9f6; color: #244;
+    }
+    header {
+      background: #1b7f5e; color: white;
+      padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    .container {
+      max-width: 600px; margin: 50px auto; background: white;
+      padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 { color: #1b7f5e; }
+    p { font-size: 16px; margin: 10px 0; }
+    strong { color: #333; }
+    .btn {
+      display: inline-block; margin-top: 20px; padding: 10px 20px;
+      background: #f68c45; color: white; border: none; border-radius: 6px;
+      font-weight: bold; cursor: pointer;
+    }
+    .btn:hover { background: #e6782f; }
+    #appreciationBox {
+      margin-top:20px; padding:15px; border-left:5px solid #1b7f5e;
+      background:#e8f8f1; border-radius:8px; font-weight:600; color:#244;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FOUR EVER GREEN</h1>
+    <button class="btn" onclick="logout()">Logout</button>
+  </header>
+
+  <div class="container">
+    <h2>My Profile</h2>
+    <p><strong>Name:</strong> <span id="profileName"></span></p>
+    <p><strong>SRN:</strong> <span id="profileSRN"></span></p>
+    <p><strong>PRN:</strong> <span id="profilePRN"></span></p>
+    <p><strong>Achievements:</strong> <span id="profileAchievements"></span></p>
+    <p><strong>Green Credits:</strong> <span id="profilePoints"></span></p>
+    <p><strong>Rewards:</strong> <span id="profileRewards"></span></p>
+    <div id="appreciationBox"></div>
+  </div>
+
+  <script>
+    // Load profile
+    window.onload = () => {
+      const user = JSON.parse(localStorage.getItem("userData"));
+      if(!user){
+        window.location.href = "frontpage.html";
+        return;
+      }
+      document.getElementById("profileName").textContent = user.name || "N/A";
+      document.getElementById("profileSRN").textContent = user.srn || "N/A";
+      document.getElementById("profilePRN").textContent = user.prn || "N/A";
+      document.getElementById("profileAchievements").textContent = user.achievements || "No achievements yet";
+      document.getElementById("profilePoints").textContent = user.greenPoints ?? 0;
+      document.getElementById("profileRewards").textContent = user.rewards || "None yet!";
+      document.getElementById("appreciationBox").textContent = user.appreciation || "Keep going green 🌱";
+    };
+
+    // Logout
+    function logout(){
+      localStorage.removeItem("userData");
+      window.location.href = "frontpage.html";
+    }
+  </script>
+</body>
+</html>

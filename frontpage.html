@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FOUR EVER GREEN</title>
+  <style>
+    :root {
+      --text: #244;
+      --brand: #1b7f5e;
+      --accent: #f68c45;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px;
+      background: rgba(255,255,255,0.8);
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { height: 60px; width: auto; object-fit: contain; }
+    .brand-title { font-weight: 800; color: var(--brand); }
+    nav { display: flex; gap: 28px; align-items: center; }
+    nav a { color: #2f4242; text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--brand); }
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: url('bg.jpg') no-repeat center center/cover;
+      text-align: center; color: var(--white); padding: 0 20px;
+    }
+    .hero h1 {
+      max-width: 900px;
+      font-size: clamp(28px,4vw,44px);
+      font-weight: 900;
+      margin-bottom: 30px;
+    }
+    .hero .btns { display: flex; gap: 20px; }
+    .hero button {
+      padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer;
+      font-weight: 700; font-size: 16px;
+      background: var(--brand); color: #fff;
+    }
+    .hero button:hover { opacity: 0.9; }
+    /* Modal Styles */
+    .modal {
+      display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      align-items: center; justify-content: center;
+    }
+    .modal-content {
+      background: #fff; padding: 20px; border-radius: 12px;
+      width: 300px; max-width: 90%; position: relative;
+    }
+    .modal-content h2 { margin-top: 0; color: var(--brand); }
+    .modal-content label { display: block; margin-top: 10px; font-weight: 600; }
+    .modal-content input {
+      width: 100%; padding: 8px; margin-top: 4px;
+      border: 1px solid #ccc; border-radius: 6px;
+    }
+    .modal-content button {
+      margin-top: 14px; width: 100%; padding: 10px;
+      background: var(--brand); color: #fff;
+      border: none; border-radius: 6px; font-weight: 700; cursor: pointer;
+    }
+    .close {
+      position: absolute; top: 10px; right: 14px;
+      font-size: 20px; cursor: pointer; color: #888;
+    }
+    .close:hover { color: #000; }
+    .switch { margin-top: 12px; text-align: center; font-size: 14px; }
+    .switch a { color: var(--accent); cursor: pointer; font-weight: bold; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="FOUR EVER GREEN Logo" class="logo">
+      <div class="brand-title">FOUR EVER GREEN</div>
+    </div>
+    <nav>
+      <a href="about.html">About Us</a>
+      <a href="why.html">Why Green</a>
+      <a href="story.html">Our Story</a>
+      <a href="map.html">Map</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>“Small actions today, a greener campus tomorrow — FOUR EVERGREEN leads the way.”</h1>
+    <div class="btns">
+      <button onclick="openModal('loginModal')">Log In</button>
+      <button onclick="openModal('signupModal')">Sign Up</button>
+    </div>
+  </section>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('loginModal')">&times;</span>
+      <h2>Log In</h2>
+      <form id="loginForm">
+        <label>SRN</label>
+        <input id="loginSRN" type="text">
+        <label>PRN</label>
+        <input id="loginPRN" type="text">
+        <label>Password *</label>
+        <input id="loginPassword" type="password" required>
+        <button type="submit">Login</button>
+      </form>
+      <div class="switch">
+        Don’t have an account?
+        <a onclick="switchModal('loginModal','signupModal')">Create</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign Up Modal -->
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('signupModal')">&times;</span>
+      <h2>Sign Up</h2>
+      <form id="signupForm">
+        <label>Name *</label>
+        <input id="signName" type="text" required>
+        <label>SRN</label>
+        <input id="signSRN" type="text" placeholder="e.g. PES1UG24AM123">
+        <label>PRN</label>
+        <input id="signPRN" type="text" placeholder="e.g. PES1202400045">
+        <label>Password *</label>
+        <input id="signPassword" type="password" required>
+        <button type="submit">Sign Up</button>
+      </form>
+      <div class="switch">
+        Already have an account?
+        <a onclick="switchModal('signupModal','loginModal')">Log In</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Modal handling
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+    function switchModal(from, to) {
+      closeModal(from);
+      openModal(to);
+    }
+    window.onclick = function(event) {
+      document.querySelectorAll('.modal').forEach(m => {
+        if (event.target == m) { m.style.display = "none"; }
+      });
+    }
+
+    // ✅ Signup → save to localStorage
+    // ✅ Signup → save to localStorage and redirect
+  document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let name = document.getElementById("signName").value.trim();
+    let srn = document.getElementById("signSRN").value.trim();
+    let prn = document.getElementById("signPRN").value.trim();
+    let pass = document.getElementById("signPassword").value.trim();
+
+    if(name === "" || pass === "") {
+      alert("Name and Password required"); return;
+    }
+    if(srn === "" && prn === "") {
+      alert("Please enter SRN or PRN"); return;
+    }
+
+    let user = { name, srn, prn, pass };
+    localStorage.setItem("user", JSON.stringify(user));
+
+    // ✅ Direct redirect to dashboard.html after signup
+    window.location.href = "dashboard.html";
+  });
+
+  
+  </script>
+</body>
+</html>

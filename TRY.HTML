@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FOUR EVER GREEN</title>
+  <style>
+    :root {
+      --text: #244;
+      --brand: #1b7f5e;
+      --accent: #f68c45;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px;
+      background: rgba(255,255,255,0.9);
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { height: 60px; width: auto; object-fit: contain; }
+    .brand-title { font-weight: 800; color: var(--brand); }
+    nav { display: flex; gap: 28px; align-items: center; }
+    nav a { color: #2f4242; text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--brand); }
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: url('bg.jpg') no-repeat center center/cover;
+      text-align: center; color: var(--white); padding: 0 20px;
+    }
+    .hero h1 {
+      max-width: 900px;
+      font-size: clamp(28px,4vw,44px);
+      font-weight: 900;
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="FOUR EVER GREEN Logo" class="logo">
+      <div class="brand-title">FOUR EVER GREEN</div>
+    </div>
+    <nav>
+      <a href="about.html">About Us</a>
+      <a href="why.html">Why Green</a>
+      <a href="story.html">Our Story</a>
+      <a href="map.html">Map</a>
+      <a href="profile.html">My Profile</a> <!-- ✅ New Profile Page -->
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>“Small actions today, a greener campus tomorrow — FOUR EVERGREEN leads the way.”</h1>
+  </section>
+</body>
+</html>

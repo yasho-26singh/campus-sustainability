@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PES Campus Energy Map</title>
+    <style>
+    body {
+        /* Background image with fallback gradient */
+        background: url('bg.jpg') no-repeat center center fixed;
+        background-size: cover; /* Make it cover the entire screen */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh; /* Full viewport height */
+        margin: 0;
+        overflow: auto;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .map-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        max-width: 90%;
+        height: auto;
+        margin: auto;
+    }
+
+    .map-container img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .energy-tag {
+        position: absolute;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        white-space: nowrap;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transform: translate(-50%, -120%);
+        animation: pulse 1.5s infinite ease-in-out;
+    }
+
+    .red-tag { background-color: #f44336; }
+    .green-tag { background-color: #4CAF50; }
+    .yellow-tag { background-color: #FFC107; }
+
+    @keyframes pulse {
+        0% { transform: translate(-50%, -120%) scale(1); opacity: 1; }
+        50% { transform: translate(-50%, -120%) scale(1.05); opacity: 0.85; }
+        100% { transform: translate(-50%, -120%) scale(1); opacity: 1; }
+    }
+</style>
+
+</head>
+<body>
+    <div class="map-container">
+        <!-- Base campus map. Ensure the image is in the same directory. -->
+        <img src="campus-map.png" alt="Campus Map">
+    </div>
+    
+    <script>
+        // Data and Coordinates
+       const buildingCoordinates = {
+            "GJBC": { x: 200, y: 320 },
+            "Boys Hostel": { x: 20, y: 250 },
+            "Student Lounge": { x: 100, y: 450 },
+            "Panini Block": { x: 200, y: 550 },
+            "BE Block": { x: 100, y: 200 },
+            "MRD Block": { x: 450, y: 300 },
+            "Tech Park": { x: 450, y: 450 },
+            "OAT": { x: 20, y: 350 },
+            "G Block": { x: 300, y: 400 }
+        };
+
+        const BUILDINGS_CONFIG = {
+            "GJBC": { "base_kwh": 700, "occupancy_threshold": 50 },
+            "Boys Hostel": { "base_kwh": 400, "occupancy_threshold": 60 },
+            "Student Lounge": { "base_kwh": 80, "occupancy_threshold": 10 },
+            "Panini Block": { "base_kwh": 350, "occupancy_threshold": 40 },
+            "BE Block": { "base_kwh": 550, "occupancy_threshold": 50 },
+            "MRD Block": { "base_kwh": 450, "occupancy_threshold": 40 },
+            "Tech Park": { "base_kwh": 150, "occupancy_threshold": 20 },
+            "OAT": { "base_kwh": 0, "occupancy_threshold": 5 },
+            "G Block": { "base_kwh": 250, "occupancy_threshold": 30 },
+        };
+
+        // Function to simulate the sensor data generator
+        function generateSimulatedTelemetry() {
+            const telemetry_batch = {};
+            const hour = new Date().getHours();
+
+            for (const building in BUILDINGS_CONFIG) {
+                const config = BUILDINGS_CONFIG[building];
+                let current_kwh = config.base_kwh + Math.random() * 100 - 50;
+                let occupancy;
+
+                const isDaytime = hour >= 8 && hour <= 18;
+                if (isDaytime) {
+                    occupancy = Math.round(Math.random() * 90 + 10);
+                } else {
+                    occupancy = Math.round(Math.random() * 5);
+                }
+
+                current_kwh += (occupancy / 100) * 200;
+
+                if (Math.random() < 0.1) {
+                    current_kwh += 50; // Simulate a forgotten light
+                }
+
+                let status;
+                if (current_kwh > config.base_kwh + 150) {
+                    status = "red";
+                } else if (current_kwh > config.base_kwh + 50) {
+                    status = "yellow";
+                } else {
+                    status = "green";
+                }
+
+                telemetry_batch[building] = {
+                    "energy": Math.round(current_kwh),
+                    "status": status,
+                    "occupancy": occupancy // Added occupancy data
+                };
+            }
+            return telemetry_batch;
+        }
+
+        // Function to create and update the tags on the map
+        function updateMap() {
+            const mapContainer = document.querySelector('.map-container');
+            
+            // Clear existing tags
+            const existingTags = mapContainer.querySelectorAll('.energy-tag');
+            existingTags.forEach(tag => tag.remove());
+            
+            // Generate new data
+            const newDataset = generateSimulatedTelemetry();
+
+            // Create new tags for each building
+            for (const buildingName in newDataset) {
+                const buildingData = newDataset[buildingName];
+                const coords = buildingCoordinates[buildingName];
+
+                if (coords) {
+                    const tag = document.createElement('div');
+                    tag.classList.add('energy-tag');
+                    
+                    if (buildingData.status === "red") {
+                        tag.classList.add('red-tag');
+                    } else if (buildingData.status === "green") {
+                        tag.classList.add('green-tag');
+                    } else if (buildingData.status === "yellow") {
+                        tag.classList.add('yellow-tag');
+                    }
+
+                   // Updated to show both energy and occupancy
+                    tag.innerHTML = `${buildingName}: ${buildingData.energy} kWh<br>Occupancy: ${buildingData.occupancy}%`;
+
+                    tag.style.left = `${coords.x}px`;
+                    tag.style.top = `${coords.y}px`;
+
+mapContainer.appendChild(tag);
+
+                }
+            }
+        }
+        
+        // Call the map update functions when the window loads
+        window.onload = function() {
+            updateMap();
+            setInterval(updateMap, 60 * 1000);
+        };
+    </script>
+</body>
+</html>
